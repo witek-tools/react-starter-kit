@@ -2,6 +2,8 @@ import type { InertiaLinkProps } from '@inertiajs/react';
 import { usePage } from '@inertiajs/react';
 import { toUrl } from '@/lib/utils';
 
+const FALLBACK_ORIGIN = 'http://localhost';
+
 export type IsCurrentUrlFn = (
     urlToCheck: NonNullable<InertiaLinkProps['href']>,
     currentUrl?: string,
@@ -32,7 +34,7 @@ export function useCurrentUrl(): UseCurrentUrlReturn {
         page.url,
         typeof window !== 'undefined'
             ? window.location.origin
-            : 'http://localhost',
+            : FALLBACK_ORIGIN,
     ).pathname;
 
     const isCurrentUrl: IsCurrentUrlFn = (
